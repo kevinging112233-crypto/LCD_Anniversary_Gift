@@ -1,84 +1,101 @@
 # Anniversary Gift Music Box
 ## Overview
 
-This is a custom music box designed as an anniversary gift.
+A custom music box designed as an anniversary gift.
 
 When the box opens:
 
-A magnetic sensor detects the lid
+The magnetic (reed) sensor detects the lid
 
-The system turns on automatically
-
-LEDs light up in sync with the music
+LEDs fade in sync with the music
 
 An LCD displays the song lyrics
 
-A speaker plays the chosen music
+A speaker plays the chosen song
 
-The project is fully self-contained using a small power bank.
+Everything is powered by a small power bank
+
+The project focuses on embedded system design, music synchronization, and user interaction.
 
 ## Features
 
-Automatic lid detection using a magnetic sensor
+Lid detection using a reed switch
 
-Music playback with synchronized LED effects
+Automatic start when the box is opened
+
+Music playback via DFPlayer Mini
 
 Lyrics display on LCD
 
-Portable design powered by a power bank
+LED fading effects synchronized with music
 
-Compact embedded system for all electronics inside the box
+Portable and self-powered using a power bank
 
 ## Hardware Components
 
-Arduino or microcontroller board
+Arduino board (Uno or similar)
 
-Magnetic sensor (reed switch)
+DFPlayer Mini MP3 module
+
+Magnetic reed switch
 
 Speaker
 
-LCD display
+LCD I2C display (16x2)
 
-LEDs (RGB or single-color)
+LED (RGB or single-color)
 
-Power bank
+Small power bank for portable operation
 
-Wires, resistors, and small enclosure
+Wires, resistors, and enclosure
 
 ## System Design
 
-Magnetic sensor acts as a switch: 0 when closed, 1 when open
+Reed switch detects lid open/close
 
-Microcontroller reads sensor input
+When the lid opens, Arduino triggers startShow()
 
-When box opens, it triggers:
+Plays MP3 file using DFPlayer Mini
 
-Music playback
+LCD scrolls the song lyrics timed using lyricTime[]
 
-LED sequence matching the music
+LED fades continuously with music using PWM (fadeLEDsStep())
 
-Lyrics scrolling on LCD
+Loop ensures the sequence stops when lid closes
 
-Power comes from a portable power bank to avoid external wiring
+## Software Overview
 
-Challenges & Solutions
+Uses SoftwareSerial to communicate with DFPlayer Mini
 
-No external power: Solved by using a compact power bank
+LiquidCrystal_I2C library for LCD control
 
-Automatic activation: Used magnetic sensor and logic in code to start the sequence when lid opens
+Arrays store lyrics and corresponding display time (lyrics[] and lyricTime[])
 
-Synchronized LED and music: Programmed timing delays and loops to match LED pulses to music beats
+Function playSongWithLyrics() handles displaying lyrics while fading LEDs
 
-Skills Demonstrated
+fadeLEDsStep() performs smooth LED brightness changes using PWM
 
-Embedded systems design
+## Challenges & Solutions
+
+No external power: Used a small power bank for portability
+
+Automatic activation: Reed switch triggers full sequence when lid opens
+
+LED & music sync: Timed loops with lyricTime[] and PWM provide continuous fade effects
+
+Compact design: All electronics fit inside a single box
+
+## Skills Demonstrated
+
+Embedded systems programming
 
 Input detection with sensors
 
-Audio playback control
+Audio playback with DFPlayer Mini
 
-LCD display programming
+LCD programming
 
-LED effects programming
+LED PWM effects and animation
 
-Portable power management
+Portable, self-contained system design
+
