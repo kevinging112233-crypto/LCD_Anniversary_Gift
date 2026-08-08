@@ -33,7 +33,7 @@ Portable and self-powered using a power bank
 
 ## Hardware Components
 
-Arduino board (Uno or similar)
+Arduino board 
 
 DFPlayer Mini MP3 module
 
