@@ -1,4 +1,6 @@
 # Anniversary Gift Music Box
+![Image](IMG_4236.jpeg)
+
 ## Overview
 
 A custom music box designed as an anniversary gift.
