@@ -1,23 +1,10 @@
 # Anniversary Gift Music Box
+Project running:https://youtube.com/shorts/ob-p_WGPGPs 
 ![Image](IMG_4236.jpeg)
 
 ## Overview
 
-A custom music box designed as an anniversary gift.
-
-When the box opens:
-
-The magnetic (reed) sensor detects the lid
-
-LEDs fade in sync with the music
-
-An LCD displays the song lyrics
-
-A speaker plays the chosen song
-
-Everything is powered by a small power bank
-
-The project focuses on embedded system design, music synchronization, and user interaction.
+This project is a gift box that plays a song and displays synchronized lyrics when opened. An Arduino controls a DFPlayer Mini MP3 module over UART, which outputs audio through a PAM8403 class-D amplifier driving a pair of small speakers. A magnetic reed switch detects when the box is opened and triggers playback. As the song plays, an I2C 1602 LCD displays timed lyrics synchronized to the audio, while an LED fades in and out using non-blocking animation timing (no delay() calls, so the display and audio stay responsive throughout). The project required coordinating multiple peripherals — UART audio, I2C display, digital sensing, and PWM-based LED control — all running concurrently on a single microcontroller.
 
 ## Features
 
